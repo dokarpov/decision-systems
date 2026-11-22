@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Try a conservative decision routing rule with your own scenarios. Explicit next action, reversibility and human handoff. Synthetic data only.">
+<meta name="description" content="Try a conservative decision routing rule with your own scenarios. Explicit next action, reversibility and human handoff.">
 <title>Decision Systems — try a decision boundary</title>
 <style>
 :root{--paper:#fff;--ink:#17241c;--muted:#42544a;--border:#c7d1c9;--soft:#f1f5f0;--active:#e4eee5;--danger:#79391e}
@@ -84,7 +84,7 @@ footer{border-top:1px solid var(--border);padding:18px 0;color:var(--muted);font
 <body>
 <header><div class="wrap"><a class="brand" href="#top">decision systems.</a><a href="https://github.com/dokarpov/decision-systems">Source &amp; tests</a></div></header>
 <main class="wrap" id="top">
- <div class="eyebrow">INTERACTIVE CONTRACT TEST · RESEARCH PREVIEW</div>
+ <div class="eyebrow">INTERACTIVE CONTRACT TEST</div>
  <h1>Which decisions can software own?</h1>
  <p class="intro">Try a familiar work situation, change the risk assumptions and see who should decide the next step. This tool <strong>routes decisions</strong>; it never performs the action.</p>
  <section class="interface" aria-label="Decision routing test">
@@ -106,7 +106,7 @@ footer{border-top:1px solid var(--border);padding:18px 0;color:var(--muted);font
    </div>
    <details><summary>Inspect the output contract</summary><pre id="output"></pre></details>
    <div class="actions"><button class="secondary" id="copy" type="button">Copy decision JSON</button><span id="copyStatus" role="status"></span></div>
-   <p class="disclaimer">Demo only. Changing these inputs does not send messages, modify records, store personal information or grant execution permission. In production, an application must verify the evidence and enforce its own action policy.</p>
+   <p class="disclaimer">Changing these inputs updates the JSON result on this page. In production, the integrating application verifies the evidence and enforces its own action policy.</p>
   </div>
  </section>
  <div class="nextSteps">

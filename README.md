@@ -4,7 +4,7 @@
 
 **Who should decide a proposed workflow action: software or a person?** Decision Systems is a deterministic JavaScript contract for deciding whether software or a person owns the next workflow decision. Execution authorization is handled separately.
 
-## Use it now — no npm registry publication required
+## Install
 
 Node.js 20+:
 
@@ -15,7 +15,7 @@ npm install github:dokarpov/decision-systems
 node -e "const d=require('decision-systems'); console.log(d.decide({clear:true,consequential:false,reversible:true}))"
 ```
 
-This installs from the **public GitHub repository**, not the npm registry. Pin to a commit SHA for repeatable production experiments instead of using the moving default branch. The internal consumer CI additionally verifies `npm pack` and install in an empty project.
+This installs from the **public GitHub repository**. Pin to a commit SHA for repeatable builds. The consumer CI also verifies `npm pack` and install in an empty project.
 
 ### Minimal integration
 
@@ -49,34 +49,33 @@ console.log(result.decider, result.reason, action.allowed);
 
 ### For non-developers
 
-The [interactive demo](https://dokarpov.github.io/decision-systems/) uses four fictional scenarios and displays a JSON result immediately as you change assumptions. To preview locally, clone the repository, run `python3 -m http.server 4173`, and open `http://localhost:4173`.
+The [interactive page](https://dokarpov.github.io/decision-systems/) offers four scenarios and shows the JSON result as you change assumptions. To preview locally, clone the repository, run `python3 -m http.server 4173`, and open `http://localhost:4173`.
 
-## Help evaluate the idea, not just the code
+## Contribute
 
 - [**External tester guide**](docs/EXTERNAL_TESTING.md) — 5–15 minute study with concrete tasks and success/failure criteria.
-- [**Report a counterexample**](https://github.com/dokarpov/decision-systems/issues/new?template=validation.yml) — use **synthetic** workflow details, expected decision and observed outcome.
+- [**Report a counterexample**](https://github.com/dokarpov/decision-systems/issues/new?template=validation.yml) — use anonymized workflow details, the expected decision and the observed outcome.
 - [**Contribute a test or improvement**](CONTRIBUTING.md) — reproduction steps and regression checks are as valuable as new features.
 - [**Example integration**](examples/consumer.js) and [**technical integration notes**](docs/INTEGRATION.md).
 
 ### What is tested
 
 - 12 exhaustive combinations of clarity, consequence and reversible / irreversible / unknown.
-- 16 illustrative evaluation cases with expected outcomes and key reasons.
+- 16 evaluation cases with expected outcomes and key reasons.
 - Clean temporary project can install the npm tarball and run its public API.
-- Browser demo passes Chromium flow tests at 320 / 390 / 768 / 1440 px.
+- The browser page passes Chromium flow tests at 320 / 390 / 768 / 1440 px.
 - CommonJS import does not write to global scope; explicit permission is required for the policy bridge.
 
 The test suite covers decision paths and integration behavior under defined fixtures.
 
-### Integration considerations
+### Integration
 
-- Upstream assessments of `clear`, `consequential` and `reversible` may be wrong; the contract does not validate them against real evidence.
-- Domain-specific permissions, identity, recovery, authorization and safety checks belong in the integrating system.
-- Independent adoption and measured workflow outcomes are next-stage validation goals.
-- [Policy Kit](https://github.com/dokarpov/policy-kit) explores a separate execution policy layer. Decision Systems only returns ownership of a decision.
+- The integrating system supplies `clear`, `consequential` and `reversible` from its own evidence.
+- Domain-specific permissions, identity, recovery, authorization and safety checks live in the integrating system.
+- [Policy Kit](https://github.com/dokarpov/policy-kit) is the separate execution policy layer; Decision Systems returns ownership of a decision.
 
 ### Changes since v0.6
 
 v0.7 intentionally changes `toActionTraits()`: `allowed` is now **false by default** and remains false for any `person` result even if the caller passes `allowed:true`. In v0.6 it could default to true for human-owned decisions. Node imports no longer attach `DecisionSystems` to `globalThis`. See [changelog](CHANGELOG.md).
 
-MIT · Daria Karpova · Research-stage OSS.
+MIT · Daria Karpova.
